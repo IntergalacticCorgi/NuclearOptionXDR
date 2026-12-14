@@ -4,6 +4,9 @@ Native scene-derived HDR for Nuclear Option, preserving original ACES grading an
 
 Author: Mostly ChatGPT. MIT licensed. Unofficial community mod.
 
+> [!IMPORTANT]
+> Back up `NuclearOption_Data/boot.config`, then set `hdr-display-enabled=1` (replace any existing entry).
+
 ## Installation (compiled release)
 
 Requires BepInEx 5 Mono. Close the game. Extract the release ZIP into `BepInEx/plugins/NuclearOptionXDR/` (or install through a compatible mod manager once listed). Both `NuclearOptionXDR.dll` and `xdrshader` must be in that directory.
