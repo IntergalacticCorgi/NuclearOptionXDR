@@ -2,7 +2,7 @@
 
 Native scene-derived HDR for Nuclear Option, preserving original ACES grading and extending highlights. Includes HDR-compatible HUD, map and menus, independent UI brightness and SDR recovery on mission exit.
 
-Author: IntergalacticCorgi. MIT licensed. Unofficial community mod.
+Author: Mostly ChatGPT. MIT licensed. Unofficial community mod.
 
 ## Installation (compiled release)
 
