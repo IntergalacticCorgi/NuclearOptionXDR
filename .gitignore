@@ -1,0 +1,12 @@
+bin/
+obj/
+ShaderProject/Library/
+ShaderProject/Temp/
+ShaderProject/Logs/
+BundleOutput/
+*.log
+*.dll
+*.pdb
+xdrshader
+dist/
+.DS_Store
