@@ -1,30 +1,42 @@
 # Nuclear Option XDR
 
-Native scene-derived HDR for Nuclear Option, preserving original ACES grading and extending highlights. Includes HDR-compatible HUD, map and menus, independent UI brightness and SDR recovery on mission exit.
+Native HDR for Nuclear Option 0.35, with extended ACES highlights, independent HUD and menu brightness, and live calibration. Developed on Apple Silicon using CrossOver and an XDR display.
 
-Author: Mostly ChatGPT. MIT licensed. Unofficial community mod.
+## Quick start
 
-> [!IMPORTANT]
-> Back up `NuclearOption_Data/boot.config`, then set `hdr-display-enabled=1` (replace any existing entry).
+1. Install [BepInEx 5 Mono](https://github.com/BepInEx/BepInEx/releases) (64-bit) in Nuclear Option and launch the game once. Close it.
+2. Download `NuclearOptionXDR-1.1.0.zip` from [Releases](https://github.com/IntergalacticCorgi/NuclearOptionXDR/releases), then extract it into `BepInEx/plugins/NuclearOptionXDR/` inside the game folder.
+3. Enable HDR in your display environment. With the game closed, run the included HDR setup script (requires Python 3). On macOS, open Terminal in the extracted plugin folder:
 
-## Installation (compiled release)
+   ```bash
+   bash setup_hdr.sh
+   ```
 
-Requires BepInEx 5 Mono. Close the game. Extract the release ZIP into `BepInEx/plugins/NuclearOptionXDR/` (or install through a compatible mod manager once listed). Both `NuclearOptionXDR.dll` and `xdrshader` must be in that directory.
+   For a custom game location, pass its path: `bash setup_hdr.sh "/path/to/Nuclear Option"`. On Windows, run `python setup_hdr.py "C:\path\to\Nuclear Option"` from the plugin folder.
+4. Launch the game, enter a mission and press **H**. Press **Ctrl+Shift+/** to open calibration. Adjust the sliders to suit your display.
 
-Back up `NuclearOption_Data/boot.config`, then set `hdr-display-enabled=1` (replace any existing entry). This is required before launching Unity; the mod manager archive does not edit game files. Enable HDR in your display/translation environment. Launch the game and press H in a mission. Existing calibration is preserved. To opt into automatic activation set `AutoEnableOnLaunch = true` under `[HDR]` in `BepInEx/config/local.nuclearoption.xdr.cfg` after first launch.
+| Key | Action |
+| --- | --- |
+| H | Toggle HDR |
+| Ctrl+Shift+/ | Calibration menu |
+| F9 | Return to SDR |
 
-Controls: H toggles HDR; Ctrl+Shift+/ opens calibration; F9 restores SDR. Main menu uses SDR.
+Settings are saved in `BepInEx/config/local.nuclearoption.xdr.cfg`. Returning to the main menu restores SDR automatically.
+
+## Default calibration
+
+Helmet HUD 2.5x, cockpit instruments 0.65x, overlay 2x, menu and map 2x. Reference white 500 nits, peak 1600 nits, base trim 0.8. Auxiliary render-texture cameras are excluded by default. Existing settings are retained; use Reset calibration to apply these defaults.
 
 ## Compatibility
 
-Developed on Apple Silicon with CrossOver and Liquid Retina XDR, Nuclear Option 0.34.6. Native Windows and this release candidate require testing. Defaults are calibrated for the developer's display; adjust for yours.
-
-## Build from source (macOS)
-
-Install .NET SDK, Unity 2022.3.62f2 with Windows Build Support, and BepInEx 5 Mono in a local game installation. Game assemblies are referenced locally, not distributed. With the game closed run `bash install.sh "/path/to/Nuclear Option"`. This developer installer compiles and installs the mod, backs up existing configuration and enables the Unity HDR flag. Set UNITY to the editor executable if needed.
-
-Run `bash package_release.sh` after a successful build to generate the release archive and NOMNOM manifest. See PUBLISHING.md.
+Tested on Nuclear Option 0.35, Unity 6000.3.28f1, Direct3D 11 through CrossOver on Apple Silicon. Native Windows and other configurations are not yet verified. The setup script only patches known game asset hashes, creates a backup and refuses unknown versions. If Steam updates the game, do not bypass this check. Older game versions should use the corresponding older XDR release.
 
 ## Uninstall
 
-Close the game, remove the plugin directory and optionally its configuration. Restore the backed-up HDR flag in boot.config if no other mod needs it; preserve unrelated game updates.
+Close the game. From the plugin folder run `bash patch_hdr.sh restore` (or `python hdr_patch.py restore "C:\path\to\Nuclear Option"` on Windows), then remove the plugin folder. For custom macOS paths, append the game path to the restore command. Steam file verification can restore original game assets if necessary. Remove the XDR configuration only if you want to discard calibration.
+
+## Build from source
+
+Requires Python 3, .NET SDK, Unity 6000.3.28f1 with Windows Build Support, and a local game installation with BepInEx 5 Mono. On macOS run `bash build_shader.sh && bash install.sh` (pass a custom game path to `install.sh` if needed), then `bash setup_hdr.sh` to enable FP16 HDR. Set `UNITY` to override the editor executable. Run `bash package_release.sh` to generate the compiled release ZIP and NOMNOM metadata. See [PUBLISHING.md](PUBLISHING.md).
+
+Unofficial community mod by IntergalacticCorgi. [MIT licence](LICENSE).

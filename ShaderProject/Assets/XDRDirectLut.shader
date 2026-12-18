@@ -1,19 +1,19 @@
 Shader "Hidden/XDR/DirectLut" {
- Properties { _MainTex ("Original LUT", 2D) = "white" {} }
+ Properties { _BlitTexture ("Original LUT", 2D) = "white" {} }
  SubShader { Cull Off ZWrite Off ZTest Always
- Pass { CGPROGRAM
- #pragma vertex vert_img
+ Pass { HLSLPROGRAM
+ #pragma vertex Vert
  #pragma fragment frag
  #pragma target 4.0
  #pragma only_renderers d3d11
- #include "UnityCG.cginc"
- Texture2D<float4> _MainTex;
+ #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+ #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
  float _Size,_BaseScale,_Peak,_Threshold,_Transition,_Gain,_Mix,_Diagnostic,_MaxChannel;
  // Unity LogC LUT coordinate inverse (standard non-precise branch).
  float3 Decode(float3 v) { return max(0,(pow(10,(v-.386036)/.244161)-.047996)/5.555556); }
- float4 frag(v2f_img i) : SV_Target {
-   int2 p=int2(i.pos.xy);
-   float3 base=max(0,_MainTex.Load(int3(p,0)).rgb)*_BaseScale;
+ float4 frag(Varyings i) : SV_Target {
+   int2 p=int2(i.positionCS.xy);
+   float3 base=max(0,LOAD_TEXTURE2D_X(_BlitTexture,p).rgb)*_BaseScale;
    float3 scene=Decode(float3(fmod(p.x,_Size),p.y,floor(p.x/_Size))/(_Size-1));
    float y=dot(scene,float3(.2126,.7152,.0722));
    if(_MaxChannel>0.5) y=max(scene.r,max(scene.g,scene.b));
@@ -38,6 +38,6 @@ Shader "Hidden/XDR/DirectLut" {
    base*=min(1,_Peak/max(1e-5,max(base.r,max(base.g,base.b))));
    return float4(base,1);
  }
- ENDCG
+ ENDHLSL
  } }
 }
